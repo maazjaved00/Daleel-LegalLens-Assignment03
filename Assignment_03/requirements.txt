@@ -1,0 +1,12 @@
+# Dependencies for reproducible LegalLens Assignment 03 experiments.
+# Actual local versions are recorded in results_complete/environment.json.
+# For an NVIDIA GPU, install a compatible CUDA build of PyTorch first.
+torch>=2.2,<3
+transformers>=4.44,<6
+huggingface-hub>=0.26,<2
+numpy>=1.26,<3
+pandas>=2.1,<3
+scipy>=1.11,<2
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+reportlab>=4.0,<5

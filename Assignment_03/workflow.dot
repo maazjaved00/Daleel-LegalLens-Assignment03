@@ -1,0 +1,25 @@
+digraph LegalLensA3 {
+  graph [rankdir=LR, bgcolor="white", pad="0.34", nodesep="0.45", ranksep="0.7", label="Assignment 03 | Validation-calibrated selective legal entailment", labelloc="t", fontsize=18, fontname="Arial", fontcolor="#18354D", splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#F3F6F9", color="#92A2B0", penwidth=1.2, fontname="Arial", fontsize=11, margin="0.17,0.11"];
+  edge [color="#637789", penwidth=1.5, arrowsize=0.8, fontname="Arial", fontsize=9];
+  dataset [label="LegalLensNLI\n312 premise-hypothesis pairs", fillcolor="#E8F1F8"];
+  split [label="Leave one legal domain out\nTrain on three domains", fillcolor="#E8F1F8"];
+  fit [label="DistilBERT 3-class NLI\nTrain with 5 random seeds", fillcolor="#E8F1F8"];
+  best [label="Select best checkpoint\nusing inner validation F1", fillcolor="#DCEBF5"];
+  val [label="Same checkpoint:\ninner-validation logits", fillcolor="#FBF3E4"];
+  calibration [label="Fit temperature T\nusing validation NLL", fillcolor="#FBF3E4"];
+  threshold [label="Choose threshold tau\non validation only", fillcolor="#FBF3E4"];
+  test [label="Same checkpoint:\nheld-out test logits", fillcolor="#EDF7F1"];
+  decision [label="Apply frozen T and tau\nEntailed above tau?", fillcolor="#E5F2EB"];
+  output [label="ACCEPT ENTAILMENT\nor NEEDS REVIEW\n(others: Neutral / Contradict)", fillcolor="#DBEFE3"];
+  results [label="Compare matched baseline & A3\nFalse accepts, precision, coverage\n3-class F1 stays unchanged", fillcolor="#E8F1F8"];
+  dataset -> split -> fit -> best;
+  best -> val;
+  val -> calibration -> threshold;
+  best -> test;
+  test -> decision;
+  calibration -> decision [style=dashed, label="T frozen"];
+  threshold -> decision [style=dashed, label="tau frozen"];
+  decision -> output -> results;
+  {rank=same; val; test;}
+}

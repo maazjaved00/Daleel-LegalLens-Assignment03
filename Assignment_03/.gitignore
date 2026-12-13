@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+_best_checkpoint_temp/
+checkpoints/
+*.safetensors
+*.bin
